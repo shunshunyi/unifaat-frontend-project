@@ -47,6 +47,17 @@ export default function Chat() {
                 return;
             }
 
+            if (data.type === "reaction") {
+                const reactionLabel = data.reaction === "approved" ? "👍 Aprovado" : "👎 Reprovado";
+                addMessage({
+                    text: reactionLabel,
+                    self: data.name === name,
+                    from: data.name,
+                    type: "reaction",
+                });
+                return;
+            }
+
             // caso venha algo inesperado
             addMessage({
                 text: String(lastMessage),
@@ -149,9 +160,13 @@ export default function Chat() {
                                             "px-3 py-2 rounded-3 " +
                                             (m.type === "system"
                                                 ? "bg-light text-muted"
-                                                : m.self
-                                                    ? "bg-primary text-white"
-                                                    : "bg-white border")
+                                                : m.type === "reaction"
+                                                    ? m.self
+                                                        ? "bg-info text-white"
+                                                        : "bg-warning text-dark"
+                                                    : m.self
+                                                        ? "bg-primary text-white"
+                                                        : "bg-white border")
                                         }
                                     >
                                         <div className="small fw-semibold mb-1">
@@ -180,6 +195,38 @@ export default function Chat() {
                                 disabled={!input.trim() || status !== "open"}
                             >
                                 Enviar
+                            </button>
+                            <button
+                                type="button"
+                                className="btn btn-outline-primary"
+                                disabled={status !== "open"}
+                                onClick={() => {
+                                    sendMessage?.(
+                                        JSON.stringify({
+                                            type: "reaction",
+                                            name,
+                                            reaction: "approved",
+                                        }),
+                                    );
+                                }}
+                            >
+                                Aprovado
+                            </button>
+                            <button
+                                type="button"
+                                className="btn btn-outline-danger"
+                                disabled={status !== "open"}
+                                onClick={() => {
+                                    sendMessage?.(
+                                        JSON.stringify({
+                                            type: "reaction",
+                                            name,
+                                            reaction: "rejected",
+                                        }),
+                                    );
+                                }}
+                            >
+                                Reprovado
                             </button>
                         </form>
                     </>

@@ -4,5 +4,6 @@ export type ChatMessage = {
     text: string;
     self: boolean;
     from: string | null;
-    type: "system" | "message";
+    type: "system" | "message" | "reaction";
 };
+

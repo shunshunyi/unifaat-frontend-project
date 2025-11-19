@@ -85,6 +85,17 @@ wss.on("connection", (ws) => {
             return;
         }
 
+        // reação rápida (Aprovado/Reprovado)
+        if (data.type === "reaction" && data.name && data.reaction) {
+            broadcastJson({
+                type: "reaction",
+                name: data.name,
+                reaction: data.reaction,
+            });
+
+            return;
+        }
+
         console.log("Tipo de mensagem desconhecido:", data);
     });
 
